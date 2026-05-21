@@ -1,0 +1,168 @@
+1. The Simple Interest Calculator Create a program that asks the user for the
+Principal amount, the Rate of interest, and the Time in years.
+- Constraint: The input comes in as strings; you must cast them to floats.
+- Output: Print a statement like: "After [Time] years, your total interest
+    will be: [Result]".
+ANS:
+principal = float(input("Enter principal amount: "))
+rate = float(input("Enter interest rate (in %): "))
+time = float(input("Enter time in years: "))
+interest = (principal * rate * time) / 100
+print("After", time, "years, your total interest will be:", interest)
+
+2. The Age in Seconds Write a program that asks for the user's age in years.
+  - Task: Convert that age into days, hours, and minutes.
+  - Requirement: Use clear variable names (Identifiers) and add a comment for
+    each conversion step.
+  - Output: Print all results in a single print() statement using commas.
+ANS:
+years = int(input("Enter your age in years: "))
+days = years * 365 
+hours = days * 24
+minutes = hours * 60
+seconds = minutes * 60
+# Single print statement with multiple arguments
+print("Age breakdown: Days:", days, "Hours:", hours, "Minutes:", minutes, "Seconds:", seconds)
+
+3. The Receipt Generator Ask the user for the name of an item, its price, and
+the quantity they are buying.
+  - Task: Calculate the subtotal. Then, apply a fixed tax rate of 7% (0.07).
+  - Constraint: You must use at least one int cast and one float cast.
+  - Output: Display a receipt that looks like this:
+    --- RECEIPT ---
+    Item: [Item Name]
+    Total: $[Calculated Total]
+ANS:item_name = input("Enter item name: ")
+price = float(input("Enter price: ")) # Type casting to float
+quantity = int(input("Enter quantity: ")) # Type casting to int
+subtotal = price * quantity
+tax = subtotal * 0.07
+total = subtotal + tax
+
+print("--- RECEIPT ---")
+print("Item:", item_name)
+print("Total: $", total)
+
+4. The Temperature Converter Ask the user for a temperature in Celsius.
+ - Task: Convert it to Fahrenheit using the formula: (Celsius * 9/5) + 32.
+  - Challenge: Ensure the final output is a float, even if the user enters a
+    whole number.
+These require logic, understanding of Python’s limitations, and preventing
+errors.
+ANS:celsius = float(input("Enter temperature in Celsius: "))
+# Formula application
+fahrenheit = (celsius * 9/5) + 32
+# Ensuring output is a float (it naturally will be due to 9/5)
+print("The temperature in Fahrenheit is:", float(fahrenheit))
+
+5. The "Illegal Identifier" Hunt Look at the following list of variable names.
+Create a program that uses only the legal ones to store information about a car,
+and add a comment next to the illegal ones explaining why they are keywords or
+invalid identifiers.
+- class, car_speed, 2nd_driver, _fuel_level, price$, yield, CurrentWeight.
+ANS:# Illegal: class (It is a Keyword)
+# Illegal: 2nd_driver (Starts with a number)
+# Illegal: price$ (Contains a special character $)
+# Illegal: yield (It is a Keyword)
+# Legal uses:
+car_speed = 120
+_fuel_level = 50.5
+CurrentWeight = 1500
+print("Only legal identifiers were used in this code.")
+
+6. The Dynamic Type Swapper
+1.  Ask the user for any input.
+2.  Store it in a variable.
+3.  Print the type of that variable.
+4.  Now, try to cast that same variable into an integer and then a float.
+5.  The Hard Part: If you type "Hello" and try to cast it to an int, the program
+    will crash. Write a comment in your code explaining why Python cannot cast
+    "Hello" to an integer but can cast "10" to one.
+ANS:data = input("Enter something (try entering a number): ")
+print("Original Type:", type(data))
+# Comment explaining the logic:
+# If the user types 'Hello', the line below will cause a ValueError.
+# This is because 'Hello' does not contain numeric characters that can be converted.
+# Try to cast (this works if input is like "10")
+as_int = int(data)
+as_float = float(data)
+print("As Int:", as_int, "| As Float:", as_float)
+
+7. The Seconds Breakdown (The Logic Puzzle) Ask the user for a large number of
+total seconds (e.g., 100,000).
+- Task: Break this down into Hours, Minutes, and remaining Seconds.
+- Example: If I enter 3661, the output should be 1 Hour, 1 Minute, 1 Second.
+- Hint: You will need to use the modulo operator % (which gives the remainder)
+  and integer division //.
+ANS:total_seconds = int(input("Enter total seconds: "))
+# Using floor division (//) to get whole numbers and modulo (%) for remainders
+hours = total_seconds // 3600
+remaining_seconds = total_seconds % 3600
+minutes = remaining_seconds // 60
+seconds = remaining_seconds % 60
+print(hours, "Hours,", minutes, "Minutes,", seconds, "Seconds")
+
+8. The Personal Profile Formatter Create a program that takes:
+- First name (String)
+- Last name (String)
+- Year of Birth (Integer)
+- Current Year (Integer)
+- A "True/False" input for "Are you a student?" (Boolean)
+- Task: Calculate the age. Convert the Boolean input into a string "Yes" or
+"No" (this requires a bit of logic or type casting).
+- Output: Print a professional profile paragraph using all these variables in
+ a single print statement.
+ANS:first_name = input("First Name: ")
+last_name = input("Last Name: ")
+birth_year = int(input("Birth Year: "))
+current_year = int(input("Current Year: "))
+is_student = input("Are you a student? (True/False): ")
+age = current_year - birth_year
+# Combining everything into a paragraph
+# We cast 'age' to a string to demonstrate string concatenation
+profile = "Profile: " + first_name + " " + last_name + " is " + str(age) + " years old. Student status: " + is_student
+print(profile)
+
+9. The Precision Problem Ask the user for two decimal numbers (floats).
+
+  - Task: Multiply them.
+  - Challenge: Print the result as an Integer (losing the decimals) and then
+    print it again as a String with the text " dollars" attached to it. Observe
+    how the value changes during casting.
+ANS:num1 = float(input("Enter a decimal number: "))
+num2 = float(input("Enter another decimal number: "))
+result = num1 * num2
+# Cast to integer (this chops off the decimals)
+int_result = int(result)
+# Cast to string to add text
+str_result = str(result) + " dollars"
+print("Actual result:", result)
+print("As Integer:", int_result)
+print("As String:", str_result)
+A "Boss Level" Challenge (Combines everything)
+The Currency Exchange Simulation
+1.  Input: Ask the user for their name and how much USD they have
+    (Input/Variables).
+2.  Logic: Define a fixed exchange rate (e.g., 1 USD = 0.92 Euro).
+3.  Type Casting: Convert the input money to float to do the math.
+4.  Identifiers: Use snake_case for all your variable names.
+5.  Comments: Explain the math formula in the code.
+6.  Output: Print a message: "Hello [Name], your $[USD] is equal to [Euro]
+    Euros."
+7.  Final Step: Try to use a Python Keyword as a variable name and observe the
+    error. Comment out that line so the code runs again.
+ANS:# 1. Identifiers & Input
+user_name = input("Enter your name: ")
+usd_amount = input("How much USD do you have? ")
+# 2. Type Casting (String to Float for math)
+usd_float = float(usd_amount)
+# 3. Variable/Data Type (Float)
+exchange_rate = 0.92 
+# 4. Calculation
+# Comment: Multiplying USD by the rate to get Euro
+euro_amount = usd_float * exchange_rate
+# 5. Output using Print Statements
+print("Hello", user_name)
+print("Your $", usd_float, "is equal to", euro_amount, "Euros.")
+# 6. Keyword demonstration (Uncommenting the line below will crash the program)
+# True = 10  # Error: cannot assign to True because it is a Keyword
